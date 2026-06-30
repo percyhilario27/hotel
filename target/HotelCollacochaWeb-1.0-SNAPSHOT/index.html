@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Collacocha - Login</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="d-flex align-items-center justify-content-center vh-100 bg-light">
+    
+    <div class="card p-4 shadow-sm text-center" style="width: 100%; max-width: 400px; border-radius: 15px;">
+        <h2 class="mb-4 fw-bold">Bienvenido de nuevo</h2>
+        
+        <div id="errorMsg" class="alert alert-danger mb-3 d-none">
+            Correo o contraseña incorrectos.
+        </div>
+        
+        <script>
+            // Detecta si la URL tiene ?error=1 y muestra el mensaje
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.has('error')) {
+                document.getElementById('errorMsg').classList.remove('d-none');
+            }
+        </script>
+        
+        <form action="LoginServlet" method="POST">
+            <div class="mb-3">
+                <input type="email" name="email" class="form-control form-control-lg bg-light" placeholder="Correo electrónico" required>
+            </div>
+            <div class="mb-4">
+                <input type="password" name="password" class="form-control form-control-lg bg-light" placeholder="Contraseña" required>
+            </div>
+            
+            <button type="submit" class="btn btn-dark btn-lg w-100 mb-3 rounded-pill">Continuar</button>
+            
+            <button type="button" class="btn btn-outline-dark w-100 mb-2 rounded-pill fw-semibold">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google" width="20" class="me-2">
+                Continuar con Google
+            </button>
+            
+            <button type="button" class="btn btn-outline-dark w-100 rounded-pill fw-semibold">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg" alt="Apple" width="18" class="me-2">
+                Continuar con Apple
+            </button>
+        </form>
+        
+        <p class="mt-4 text-muted" style="font-size: 0.8rem;">
+            Al hacer clic en continuar, aceptas nuestros <strong>Términos de servicio</strong> y <strong>Política de privacidad</strong>
+        </p>
+    </div>
+
+</body>
+</html>
