@@ -53,6 +53,7 @@
                         <td><%= rs.getString("estado") %></td>
                         <td>
                             <a href="UpdateReservaServlet?id=<%= rs.getInt("id_reserva") %>&estado=Confirmada" class="btn btn-sm btn-success">Aprobar</a>
+                            <a href="UpdateReservaServlet?id=<%= rs.getInt("id_reserva") %>&estado=Rechazada" class="btn btn-sm btn-danger">Rechazar</a>
                         </td>
                     </tr>
                     <%      }

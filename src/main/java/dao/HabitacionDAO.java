@@ -1,13 +1,14 @@
 package dao;
 
 import modelo.ConexionBD;
+import modelo.Habitacion;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
 public class HabitacionDAO {
-    public List<String> listarDisponibles() {
-        List<String> habitaciones = new ArrayList<>();
+    public List<Habitacion> listarDisponibles() {
+        List<Habitacion> habitaciones = new ArrayList<>();
         String sql = "SELECT nro_hab, tipo, precio_noche FROM habitaciones WHERE estado = 'Disponible'";
         
         try (Connection con = ConexionBD.getInstance().getConexion();
@@ -15,7 +16,12 @@ public class HabitacionDAO {
              ResultSet rs = ps.executeQuery()) {
             
             while (rs.next()) {
-                habitaciones.add("Hab. " + rs.getInt("nro_hab") + " - " + rs.getString("tipo") + " (S/" + rs.getDouble("precio_noche") + ")");
+                Habitacion hab = new Habitacion(
+                    rs.getInt("nro_hab"),
+                    rs.getString("tipo"),
+                    rs.getDouble("precio_noche")
+                );
+                habitaciones.add(hab);
             }
         } catch (SQLException e) {
             e.printStackTrace();
