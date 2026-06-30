@@ -18,22 +18,38 @@ public class LoginServlet extends HttpServlet {
             throws ServletException, IOException {
         
         // Obtener parámetros
-String email = request.getParameter("email");
-String password = request.getParameter("password");
+        String email = request.getParameter("email");
+        String password = request.getParameter("password");
 
-// Limpiar espacios
-email = email == null ? "" : email.trim();
-password = password == null ? "" : password.trim();
+        // Limpiar espacios
+        email = email == null ? "" : email.trim();
+        password = password == null ? "" : password.trim();
 
-// Validar campos
-if(email.isEmpty() || password.isEmpty()){
-    response.sendRedirect("index.jsp?error=campos");
-    return;
+        // Validar campos
+        if(email.isEmpty() || password.isEmpty()){
+            response.sendRedirect("index.jsp?error=campos");
+            return;
+        }
+
+        // Validar formato email
+        if(!email.matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$")){
+            response.sendRedirect("index.jsp?error=email");
+            return;
+        }
+
+        UsuarioDAO dao = new UsuarioDAO();
+        Usuario user = dao.validar(email, password);
+
+        if (user != null) {
+            HttpSession session = request.getSession();
+            session.setAttribute("usuario", user);
+            if ("Admin".equalsIgnoreCase(user.getRol())) {
+                response.sendRedirect("adminDashboard.jsp");
+            } else {
+                response.sendRedirect("HabitacionServlet");
+            }
+        } else {
+            response.sendRedirect("index.jsp?error=credenciales");
+        }
+    }
 }
-
-// Validar formato email
-if(!email.matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$")){
-    response.sendRedirect("index.jsp?error=email");
-    return;
-}
-}}

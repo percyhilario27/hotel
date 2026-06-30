@@ -6,6 +6,8 @@ import java.io.IOException;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.*;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 
 @WebServlet("/ReservaServlet")
 public class ReservaServlet extends HttpServlet {
@@ -22,9 +24,11 @@ public class ReservaServlet extends HttpServlet {
             
             ReservaDAO dao = new ReservaDAO();
             if (dao.insertarReserva(user.getIdUsuario(), nroHab, fInicio, fFin)) {
-                response.sendRedirect("dashboard.jsp?reserva=ok");
+                String encodedInicio = URLEncoder.encode(fInicio != null ? fInicio : "", StandardCharsets.UTF_8.toString());
+                String encodedFin = URLEncoder.encode(fFin != null ? fFin : "", StandardCharsets.UTF_8.toString());
+                response.sendRedirect("HabitacionServlet?fechaInicio=" + encodedInicio + "&fechaFin=" + encodedFin + "&reserva=ok");
             } else {
-                response.sendRedirect("dashboard.jsp?error=reserva");
+                response.sendRedirect("HabitacionServlet?error=reserva");
             }
         } else {
             response.sendRedirect("index.jsp");
